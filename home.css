@@ -24,6 +24,7 @@ html {
   scroll-behavior: smooth;
   color-scheme: dark;
 }
+html.i18n-pending body { visibility: hidden; }
 body {
   min-height: 100vh;
   font-family: "IBM Plex Sans", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
@@ -101,6 +102,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   display: flex;
   align-items: center;
   gap: 22px;
+  margin-left: auto;
   color: var(--muted);
   font-size: 0.92rem;
 }
@@ -110,6 +112,33 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .nav-links a:hover,
 .nav-links a:focus-visible {
   color: var(--text);
+}
+.nav-end {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.lang-toggle {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.lang-toggle button {
+  min-width: 36px;
+  height: 32px;
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.lang-toggle button[aria-pressed="true"] {
+  background: var(--brass);
+  color: #16130e;
 }
 .nav-toggle {
   display: none;
@@ -189,6 +218,12 @@ button, a { -webkit-tap-highlight-color: transparent; }
   letter-spacing: -0.06em;
   font-weight: 600;
 }
+.hero-audience {
+  max-width: 680px;
+  margin: 16px 0 0;
+  color: var(--sea);
+  font-size: 1.02rem;
+}
 .hero-pitch {
   max-width: 680px;
   margin: 22px 0 0;
@@ -213,6 +248,41 @@ button, a { -webkit-tap-highlight-color: transparent; }
   color: var(--muted);
   font-size: 0.88rem;
 }
+.facts {
+  margin-top: 18px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+.facts p { margin: 0; color: var(--muted); }
+.mode-points {
+  margin: 12px 0;
+  padding-left: 1.1rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.price {
+  margin: 8px 0 12px;
+  color: var(--text);
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+.price span:last-child {
+  margin-left: 4px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+.legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  margin: 16px 0 0;
+}
+.legal-links a { color: var(--brass-soft); }
+.page-main { padding: 56px 0 24px; }
 
 section,
 #get-started,

@@ -1,17 +1,105 @@
 (function () {
   var name = typeof PRODUCT_NAME === "string" ? PRODUCT_NAME : "Modequay";
+  var pricing = typeof PRICING === "object" && PRICING ? PRICING : { amount: "US$9.00", legacyAmount: "US$19.99" };
+  var storeUrl = typeof STORE_URL === "string" ? STORE_URL : "https://apps.apple.com/us/app/agent-butler-client/id6802941136";
+  var termsUrl = typeof TERMS_URL === "string" ? TERMS_URL : "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/";
+  var contactEmail = typeof CONTACT_EMAIL === "string" ? CONTACT_EMAIL : "service26_app@hotmail.com";
+  var dicts = typeof I18N === "object" && I18N ? I18N : null;
+  var storageKey = "modequay-lang";
 
-  document.querySelectorAll("[data-product-name]").forEach(function (el) {
-    el.textContent = name;
-  });
-  document.title = name;
-  var desc = document.querySelector('meta[name="description"]');
-  if (desc) {
-    desc.setAttribute(
-      "content",
-      name + " 把常见 coding agent 与 harness 能力有序整合，为开发者提供完整、极简的 coding 服务。"
-    );
+  function fill(text) {
+    return String(text)
+      .replace(/\{name\}/g, name)
+      .replace(/\{amount\}/g, pricing.amount)
+      .replace(/\{legacyAmount\}/g, pricing.legacyAmount);
   }
+
+  function resolveLang() {
+    try {
+      var query = new URLSearchParams(location.search).get("lang");
+      if (query === "zh" || query === "en") return query;
+      var stored = localStorage.getItem(storageKey);
+      if (stored === "zh" || stored === "en") return stored;
+    } catch (e) {}
+    return document.documentElement.dataset.lang === "zh" ? "zh" : "en";
+  }
+
+  function applyLang(lang, persist) {
+    var dict = dicts && dicts[lang] ? dicts[lang] : null;
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+    document.documentElement.dataset.lang = lang;
+    if (dict) {
+      document.querySelectorAll("[data-i18n]").forEach(function (el) {
+        var key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = fill(dict[key]);
+      });
+      document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+        var key = el.getAttribute("data-i18n-aria");
+        if (dict[key]) el.setAttribute("aria-label", fill(dict[key]));
+      });
+      document.querySelectorAll("[data-i18n-template]").forEach(function (el) {
+        var key = el.getAttribute("data-i18n-template");
+        if (dict[key]) el.textContent = fill(dict[key]);
+      });
+      var desc = document.querySelector('meta[name="description"]');
+      var descKey = document.body.getAttribute("data-page") === "pricing" ? "meta.pricingDescription" : "meta.description";
+      if (desc && dict[descKey]) desc.setAttribute("content", fill(dict[descKey]));
+      if (document.body.getAttribute("data-page") === "pricing" && dict["doc.pricingTitle"]) {
+        document.title = fill(dict["doc.pricingTitle"]);
+      } else {
+        document.title = name;
+      }
+    } else {
+      document.title = name;
+    }
+    document.querySelectorAll("[data-product-name]").forEach(function (el) {
+      el.textContent = name;
+    });
+    document.querySelectorAll("[data-pricing-amount]").forEach(function (el) {
+      el.textContent = pricing.amount;
+    });
+    document.querySelectorAll("[data-store-link]").forEach(function (el) {
+      el.setAttribute("href", storeUrl);
+    });
+    document.querySelectorAll("[data-terms-link]").forEach(function (el) {
+      el.setAttribute("href", termsUrl);
+    });
+    document.querySelectorAll("[data-contact-link]").forEach(function (el) {
+      el.setAttribute("href", "mailto:" + contactEmail);
+      el.textContent = contactEmail;
+    });
+    document.querySelectorAll(".lang-toggle [data-lang]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-lang") === lang ? "true" : "false");
+    });
+    document.querySelectorAll('a[href="pricing.html"], a[href="index.html"], a[href="privacy.html"], a[href="support.html"]').forEach(function (link) {
+      var url = new URL(link.getAttribute("href"), location.href);
+      url.searchParams.set("lang", lang);
+      link.setAttribute("href", url.pathname.split("/").pop() + url.search);
+    });
+    if (persist) {
+      try { localStorage.setItem(storageKey, lang); } catch (e) {}
+      try {
+        var next = new URL(location.href);
+        next.searchParams.set("lang", lang);
+        history.replaceState(null, "", next.pathname + next.search + next.hash);
+      } catch (e) {}
+    }
+    document.documentElement.classList.remove("i18n-pending");
+  }
+
+  var currentLang = resolveLang();
+  var queryLang = null;
+  try { queryLang = new URLSearchParams(location.search).get("lang"); } catch (e) {}
+  applyLang(currentLang, queryLang === "zh" || queryLang === "en");
+  if (queryLang === "zh" || queryLang === "en") {
+    try { localStorage.setItem(storageKey, currentLang); } catch (e) {}
+  }
+
+  document.querySelectorAll(".lang-toggle [data-lang]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      applyLang(btn.getAttribute("data-lang"), true);
+    });
+  });
 
   var nav = document.querySelector(".nav");
   var toggle = document.querySelector(".nav-toggle");
