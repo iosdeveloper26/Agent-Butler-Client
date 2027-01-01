@@ -3,119 +3,119 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pricing — Agent Butler Client</title>
-  <meta name="description" content="Starter $9, Standard $15, and Scale $30 a month.">
-  <link rel="icon" href="images/icon.png">
+  <title>Pricing — Modequay</title>
+  <meta name="description" content="Modequay Pro is US$9.00 a month. One subscription plan, billed monthly through the App Store.">
+  <link rel="icon" href="images/modequay-mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,560&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="site.css?v=83">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="home.css?v=7">
+  <script>
+    (function () {
+      var lang = "en";
+      try {
+        var query = new URLSearchParams(location.search).get("lang");
+        if (query === "zh" || query === "en") lang = query;
+        else {
+          var stored = localStorage.getItem("modequay-lang");
+          if (stored === "zh" || stored === "en") lang = stored;
+        }
+      } catch (e) {}
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      document.documentElement.dataset.lang = lang;
+      if (lang === "zh") document.documentElement.classList.add("i18n-pending");
+    })();
+  </script>
 </head>
-<body>
-  <nav class="nav">
-    <div class="wrap nav-inner">
-      <a class="brand" href="index.html">
-        Agent Butler
-      </a>
-      <div class="nav-links">
-        <a href="index.html">Start</a>
-        <a href="install.html">Install</a>
-        <a href="docs.html">Documentation</a>
-        <a href="pricing.html" aria-current="page">Pricing</a>
-      </div>
-    </div>
-  </nav>
+<body data-page="pricing">
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+  <canvas id="agent-field" aria-hidden="true"></canvas>
 
-  <div class="page-rail">
-
-  <section id="pricing">
-    <div class="wrap">
-      <h2>Pricing</h2>
-      <p class="section-lead">Three monthly plans. Each one includes the plan below it.</p>
-      <div class="grid-3">
-        <article class="card">
-          <h3>Starter</h3>
-          <p>Conversation, and plugins through MCP.</p>
-          <p class="price">$9<span>/month</span></p>
-          <ul>
-            <li>Everyday conversation in Ask &amp; Do</li>
-            <li>MCP connections to external plugins</li>
-            <li>A calendar card before anything is written</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3>Standard</h3>
-          <p>The coding harness and multi-agent, with everything in Starter.</p>
-          <p class="price">$15<span>/month</span></p>
-          <ul>
-            <li>Everything in Starter</li>
-            <li>The coding harness in a folder you choose</li>
-            <li>Multi-agent roles already in the app</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3>Scale</h3>
-          <p>An open agent team, and harnesses mixed with MCP.</p>
-          <p class="price">$30<span>/month</span></p>
-          <ul>
-            <li>Everything in Standard</li>
-            <li>An open autonomous chat for an agent team</li>
-            <li>Mixing different harnesses with MCP</li>
-          </ul>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="platform">
-    <div class="wrap">
-      <h2>Platform</h2>
-      <article class="card">
-        <h3>macOS</h3>
-        <p>Agent Butler Client is a Mac app. Download it from the Mac App Store.</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="page-cta">
-    <div class="wrap">
-      <p>Say it. It finishes the work on your Mac.</p>
-      <a class="btn btn-accent" href="https://apps.apple.com/us/app/agent-butler-client/id6802941136?mt=12">Download</a>
-    </div>
-  </section>
-
-  <footer>
-    <div class="wrap footer-grid">
-      <div class="footer-brand">
+  <div class="page">
+    <nav class="nav">
+      <div class="wrap nav-inner">
         <a class="brand" href="index.html">
-          <img src="images/icon.png" alt="">
-          Agent Butler
+          <img src="images/modequay-mark.svg" alt="">
+          <span data-product-name>Modequay</span>
         </a>
-        <p>Agent Butler finishes the work on your Mac and leaves the command and the result in the chat.</p>
+        <div class="nav-links" id="site-nav">
+          <a href="index.html" data-i18n="nav.home">Home</a>
+          <a href="pricing.html" aria-current="page" data-i18n="nav.pricing">Pricing</a>
+          <a class="btn btn-primary" data-store-link href="https://apps.apple.com/us/app/agent-butler-client/id6802941136" data-i18n="hero.store">View on the Mac App Store</a>
+        </div>
+        <div class="nav-end">
+          <div class="lang-toggle" role="group" data-i18n-aria="lang.group" aria-label="Language">
+            <button type="button" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" data-lang="zh" aria-pressed="false">中</button>
+          </div>
+          <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-i18n-aria="nav.open" aria-label="Open navigation">
+            <span></span>
+          </button>
+        </div>
       </div>
-      <div>
-        <h2>Explore</h2>
-        <a href="index.html">Start</a>
-        <a href="demos.html">Development log &amp; videos</a>
-        <a href="docs.html">Documentation</a>
-        <a href="pricing.html" aria-current="page">Pricing</a>
+    </nav>
+
+    <main id="main" class="page-main">
+      <section id="pricing" aria-labelledby="pricing-title">
+        <div class="wrap">
+          <p class="section-kicker">Pricing</p>
+          <h2 id="pricing-title" data-i18n="pricing.title">Pricing</h2>
+          <p class="section-lead" data-i18n="pricing.pageLead">One subscription plan.</p>
+          <article class="card price-card">
+            <h3 data-i18n="pricing.plan">Modequay Pro</h3>
+            <p class="price"><span data-pricing-amount>US$9.00</span><span data-i18n="pricing.period">/month</span></p>
+            <p data-i18n="pricing.summary">Modequay Pro: US$9.00/month. The only subscription plan, billed monthly and renewed automatically. No free trial for now. You can cancel in your Apple account. If you previously bought this app for US$19.99, you keep all the features you already had. Cloud models are connected by you through Groq or a custom API, and model costs follow that provider's terms. The new price takes effect with the 2.16 release. In other regions, the local price shown on the App Store applies.</p>
+            <p class="legal-links">
+              <a data-terms-link href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" data-i18n="pricing.terms">Terms of Use</a>
+              <a href="privacy.html" data-i18n="pricing.privacy">Privacy</a>
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="platform" aria-labelledby="platform-title">
+        <div class="wrap">
+          <h2 id="platform-title" data-i18n="pricing.platformTitle">Platform</h2>
+          <article class="card">
+            <p data-i18n="hero.stage">Requires macOS 26.3 or later. The current Mac App Store version is offered as Agent Butler Client. The 2.16 release, renamed Modequay, is still in preparation and will update through the same store page after release.</p>
+            <p class="hero-actions">
+              <a class="btn btn-primary" data-store-link href="https://apps.apple.com/us/app/agent-butler-client/id6802941136" data-i18n="hero.store">View on the Mac App Store</a>
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <img src="images/modequay-mark.svg" alt="">
+            <span data-product-name>Modequay</span>
+          </a>
+          <p data-i18n="footer.blurb">A spare coding workspace for indie developers and everyday users, built around coding agents and harness features.</p>
+        </div>
+        <div>
+          <h2 data-i18n="footer.explore">Explore</h2>
+          <a href="index.html" data-i18n="nav.home">Home</a>
+          <a href="pricing.html" data-i18n="nav.pricing">Pricing</a>
+        </div>
+        <div>
+          <h2 data-i18n="footer.resources">Resources</h2>
+          <a href="privacy.html" data-i18n="pricing.privacy">Privacy</a>
+          <a href="support.html" data-i18n="footer.support">Support</a>
+          <a data-terms-link href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" data-i18n="pricing.terms">Terms of Use</a>
+        </div>
+        <div>
+          <h2 data-i18n="footer.contactTitle">Contact</h2>
+          <a data-contact-link href="mailto:service26_app@hotmail.com">service26_app@hotmail.com</a>
+        </div>
       </div>
-      <div>
-        <h2>Company</h2>
-        <a href="faq.html">FAQ</a>
-        <a href="safety.html">Safety</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="support.html">Help</a>
-        <a href="terms.html">Terms</a>
-      </div>
-      <div>
-        <h2>Get in touch</h2>
-        <p>No public phone line</p>
-        <p>No public email yet</p>
-      </div>
-    </div>
-  </footer>
+    </footer>
   </div>
-  <script src="site.js?v=65"></script>
+
+  <script src="product.js?v=3"></script>
+  <script src="i18n.js?v=4"></script>
+  <script src="home.js?v=4"></script>
 </body>
 </html>
