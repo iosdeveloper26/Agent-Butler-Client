@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="home.css?v=7">
+  <link rel="stylesheet" href="home.css?v=8">
   <script>
     (function () {
       var lang = "en";
@@ -107,6 +107,7 @@
                 <li data-i18n="code.levels">Each mode has high, mid, and low levels for choosing how much the model reasons.</li>
               </ul>
               <p data-i18n="code.sandbox">Code works in the folder you choose, and the result appears in the conversation. In the Mac App Store version, Code runs in a sandbox and does not automatically install Node, uv, or gh.</p>
+              <p class="level-note" data-i18n="code.git">Start without configuring git</p>
               <!-- TODO: To be added — code mode screenshot -->
               <div class="shot">
                 <div>
@@ -175,10 +176,11 @@
           <div class="tool-grid">
             <article class="card">
               <h3 data-i18n="tasks.title">Scheduled tasks</h3>
-              <p data-i18n="tasks.p">Create a scheduled task in conversation, then save it after you confirm.</p>
+              <p data-i18n="tasks.p">Quick-add a task from the sidebar.</p>
               <ul>
-                <li data-i18n="tasks.li1">Schedule a one-time or repeating task. You get a notification when it finishes.</li>
-                <li data-i18n="tasks.li2">Optional: sync with Apple Calendar (off by default).</li>
+                <li data-i18n="tasks.li1">Repeat rules: weekly on given weekdays, monthly on given dates, or every N days.</li>
+                <li data-i18n="tasks.li2">Review and edit the confirmation before saving.</li>
+                <li data-i18n="tasks.li3">Failed tasks are marked and can be retried.</li>
               </ul>
             </article>
 
@@ -353,7 +355,7 @@
   </div>
 
   <script src="product.js?v=3"></script>
-  <script src="i18n.js?v=4"></script>
+  <script src="i18n.js?v=5"></script>
   <script src="home.js?v=4"></script>
 </body>
 </html>
